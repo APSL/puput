@@ -48,7 +48,7 @@ class BlogPageFeed(Feed):
         return self.blog_page.last_url_part
 
     def items(self):
-        return self.blog_page.get_entries()[:20]
+        return self.blog_page.get_entries().public()[:20]
 
     def item_title(self, item):
         return item.title
